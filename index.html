@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Fatigue-Aware Robot Path Planning | DIIM Lab</title>
+    <meta
+      name="description"
+      content="A robot that reads your face to detect fatigue and automatically reroutes itself to keep tired workers safe — no wearable sensors required."
+    />
+    <meta
+      name="author"
+      content="Junfei Li, Jasmun Banwait, Da Long, Simon X. Yang, Sheng Yang"
+    />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/project-styles.css" />
+    <style>
+      .project-authors {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-top: 1.5rem;
+      }
+      .author-card {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        background: var(--bg-secondary);
+        border: 1px solid var(--border-color, #e2e8f0);
+        border-radius: var(--radius-lg);
+        padding: 1.25rem 1.5rem;
+        flex: 1 1 260px;
+      }
+      .author-card__avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: var(--primary);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-weight: 700;
+        font-size: 1.1rem;
+        flex-shrink: 0;
+      }
+      .author-card__name {
+        font-weight: 600;
+        color: var(--text-primary);
+        margin: 0 0 0.35rem;
+        font-size: 1rem;
+      }
+      .author-card__email {
+        color: var(--primary);
+        font-size: 0.875rem;
+        text-decoration: none;
+      }
+      .author-card__email:hover {
+        text-decoration: underline;
+      }
+
+      /* Gallery: full-width for diagrams */
+      .gallery-diagram {
+        border-radius: 16px;
+        overflow: hidden;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        padding: 1.5rem;
+      }
+      .gallery-diagram img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .gallery-diagram figcaption {
+        font-size: 0.85rem;
+        color: #64748b;
+        text-align: center;
+        margin-top: 0.75rem;
+      }
+    </style>
+
+    <script>
+      const MAIN_SITE_URL = "https://i-umayr.github.io/DigitalTwinWebsite";
+    </script>
+  </head>
+  <body>
+    <!-- NAVIGATION -->
+    <nav class="nav">
+      <div class="nav__container">
+        <a href="#" class="nav__logo" data-link="home">
+          <img src="images/logo.png" alt="DIIM Lab" class="nav__logo-img" />
+        </a>
+        <ul class="nav__links">
+          <li>
+            <a href="#" class="nav__link" data-link="projects">All Projects</a>
+          </li>
+          <li><a href="#" class="nav__link" data-link="contact">Contact</a></li>
+          <li>
+            <a
+              href="https://sy1990.github.io/diim-lab/"
+              target="_blank"
+              class="nav__link"
+              >Main Lab Site</a
+            >
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- PROJECT HERO -->
+    <section class="project-hero">
+      <div class="project-hero__container">
+        <a href="#" class="project-hero__back" data-link="projects">
+          <svg
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+          Back to All Projects
+        </a>
+
+        <h1 class="project-hero__title">
+          A Robot That Reads Your Face and Stays Out of Your Way When You're
+          Tired
+        </h1>
+
+        <p class="project-hero__author">
+          By
+          <strong
+            >Junfei Li, Jasmun Banwait, Da Long, Simon X. Yang &amp; Dr. Sheng
+            Yang</strong
+          >
+          · Under Review
+        </p>
+      </div>
+    </section>
+
+    <!-- PROJECT CONTENT -->
+    <article class="project-content">
+      <div class="project-content__container">
+        <!-- FEATURED IMAGE -->
+        <!--
+          Use Fig. 1 from the paper: "The proposed fatigue-aware path planning in HRC"
+          Save as: images/hero.png
+          The full system overview diagram showing the pipeline from eye/mouth landmark
+          detection → EAR/MAR → CNNs → fatigue features → fuzzy logic estimation →
+          cumulative fatigue level → neurodynamics model → fatigue-aware path planning.
+          Best single-figure overview of the whole system.
+        -->
+        <div class="project-content__image">
+          <img
+            src="images/hero.png"
+            alt="Overview of the neurodynamics-based fatigue-aware path planning framework"
+          />
+        </div>
+
+        <!-- THE PROBLEM -->
+        <section class="project-section">
+          <h2>The Problem</h2>
+          <p>
+            In factories where humans and robots share the same workspace,
+            safety depends on the robot understanding not just where the human
+            is — but how the human is doing. A tired worker moves more slowly,
+            reacts less predictably, and needs more space. But today's robots
+            don't know any of this. They follow the same pre-planned path
+            regardless of whether the worker next to them is alert and energetic
+            or exhausted and barely keeping their eyes open.
+          </p>
+          <p>
+            Existing fatigue detection methods either require workers to wear
+            uncomfortable sensors (ECG patches, EEG headsets) or are too
+            computationally heavy to run in real time alongside a moving robot.
+            There is a clear need for a lightweight, camera-only approach that
+            can detect fatigue as it develops and translate it directly into
+            safer robot behaviour.
+          </p>
+        </section>
+
+        <!-- OUR SOLUTION -->
+        <section class="project-section">
+          <h2>Our Solution</h2>
+          <p>
+            We developed a framework that watches a worker's face with a
+            standard camera, estimates their current fatigue level in real time,
+            and automatically adjusts the robot's path to give tired workers
+            more space and protection — all without any wearable sensors and
+            without requiring the robot to stop or be reprogrammed.
+          </p>
+          <p>
+            The system works in three stages. First, facial landmarks are
+            extracted from live video to measure eye openness (EAR), mouth
+            openness (MAR), blink patterns, yawn duration, and eye closure
+            frequency. A fuzzy logic engine combines these into a single
+            <strong>Cumulative Fatigue Level</strong> score. This score is then
+            fed into a <strong>bio-inspired neural network</strong>
+            (modelled on how neurons in the brain propagate activity) that
+            generates a collision-free robot path in real time. When fatigue is
+            low, the robot takes the most efficient route. When fatigue is high,
+            the neural network automatically widens the robot's safety buffer
+            around the tired worker, routing it further away.
+          </p>
+        </section>
+
+        <!-- KEY OUTCOMES -->
+        <section class="project-section">
+          <h2>Key Outcomes</h2>
+          <ul>
+            <li>
+              <strong>Real-time, camera-only fatigue detection:</strong> Five
+              fatigue indicators (yawn duration, eye closure duration, PERCLOS,
+              eye amplitude, and mouth amplitude) are computed continuously from
+              a standard camera feed, with no wearable sensors required.
+            </li>
+            <li>
+              <strong>Adaptive path planning without retraining:</strong> The
+              neurodynamics-based path planner requires no machine learning
+              training or pre-planned routes — it generates collision-free paths
+              on the fly, instantly adapting to new obstacles, moving humans,
+              and changing fatigue levels.
+            </li>
+            <li>
+              <strong>Validated in real-world experiments:</strong> Tested with
+              three human participants simultaneously assembling circuits in a
+              shared workspace with a mobile robot. When a participant showed
+              high fatigue, the robot autonomously rerouted around them while
+              still efficiently delivering components to the other workers.
+            </li>
+            <li>
+              <strong>Scales to multiple workers and robots:</strong> The
+              framework monitors each worker's fatigue independently and
+              supports simultaneous collaboration between multiple humans and
+              multiple robots in a shared environment.
+            </li>
+          </ul>
+        </section>
+
+        <!-- APPLICATIONS -->
+        <section class="project-section">
+          <h2>Applications</h2>
+          <p>
+            This framework is designed for any environment where humans and
+            robots share a workspace:
+          </p>
+          <ul>
+            <li>
+              <strong>Manufacturing Assembly Lines:</strong> Robots delivering
+              parts or tools can automatically maintain a larger safety
+              clearance around workers who are showing signs of fatigue,
+              reducing the risk of collisions and near-misses during long
+              shifts.
+            </li>
+            <li>
+              <strong>Warehouses &amp; Logistics:</strong> Mobile delivery
+              robots can adapt their routes in real time based on the fatigue
+              states of workers they pass, prioritizing safety around those who
+              are tired without slowing down operations for alert workers.
+            </li>
+            <li>
+              <strong>Healthcare &amp; Assistive Robotics:</strong> Assistive
+              robots working alongside caregivers or patients can detect reduced
+              alertness and adjust their proximity and movement patterns to
+              prevent accidents in clinical or care environments.
+            </li>
+            <li>
+              <strong>Industry 5.0 Human-Centric Systems:</strong> As a building
+              block toward fully human-centric manufacturing, this framework can
+              be extended to incorporate additional human states — including
+              intention, mental workload, and skill level — for even richer
+              human-aware robot behavior.
+            </li>
+          </ul>
+        </section>
+
+        <!-- GALLERY -->
+        <section class="project-section">
+          <h2>Gallery</h2>
+          <div
+            class="project-gallery"
+            style="grid-template-columns: 1fr; gap: 1.5rem"
+          >
+            <figure class="gallery-diagram">
+              <img
+                src="images/gallery-1.png"
+                alt="Simulation results showing robot paths at high and low fatigue levels"
+              />
+              <figcaption>
+                Fig. 4 — Simulation results comparing robot paths at different
+                fatigue levels. At high fatigue (a, b), the robot maintains a
+                wide safety buffer around the human work region. At low fatigue
+                (c, d), it takes the shorter, more efficient path — including
+                through a narrow gap.
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-diagram">
+              <img
+                src="images/gallery-2.png"
+                alt="Real-world experiment with all students at low fatigue"
+              />
+              <figcaption>
+                Fig. 5 — Real-world experiment with all students at low fatigue.
+                The robot takes the efficient route, passing through the gap
+                between the obstacle and student S2 to deliver components to S1.
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-diagram">
+              <img
+                src="images/gallery-3.png"
+                alt="Real-world experiment with student S2 at high fatigue"
+              />
+              <figcaption>
+                Fig. 6 — Real-world experiment with student S2 at high fatigue
+                (showing yawning and eye closure). Once S2's fatigue exceeds the
+                threshold, the robot autonomously selects an alternative route
+                that avoids S2's workspace entirely.
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <!-- AUTHORS -->
+        <section class="project-section">
+          <h2>About the Authors</h2>
+          <div class="project-authors">
+            <div class="author-card">
+              <div class="author-card__avatar">JL</div>
+              <div>
+                <p class="author-card__name">Junfei Li</p>
+                <a href="mailto:jli@lakeheadu.ca" class="author-card__email"
+                  >jli@lakeheadu.ca</a
+                >
+              </div>
+            </div>
+            <div class="author-card">
+              <div class="author-card__avatar">JB</div>
+              <div>
+                <p class="author-card__name">Jasmun Banwait</p>
+                <a href="mailto:jbanwait@uoguelph.ca" class="author-card__email"
+                  >jbanwait@uoguelph.ca</a
+                >
+              </div>
+            </div>
+            <div class="author-card">
+              <div class="author-card__avatar">DL</div>
+              <div>
+                <p class="author-card__name">Da Long</p>
+                <a href="mailto:dlong02@uoguelph.ca" class="author-card__email"
+                  >dlong02@uoguelph.ca</a
+                >
+              </div>
+            </div>
+            <div class="author-card">
+              <div class="author-card__avatar">SY</div>
+              <div>
+                <p class="author-card__name">Dr. Sheng Yang</p>
+                <a href="mailto:syang19@uoguelph.ca" class="author-card__email"
+                  >syang19@uoguelph.ca</a
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </article>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer__content">
+        <a href="#" class="footer__logo" data-link="home">
+          <img src="images/logo.png" alt="DIIM Lab" class="footer__logo-img" />
+        </a>
+        <div class="footer__links">
+          <a
+            href="https://sy1990.github.io/diim-lab/"
+            target="_blank"
+            class="footer__link"
+            >Main Lab Website</a
+          >
+          <a
+            href="https://www.youtube.com/channel/UCh6oN-DiD9h4lSHXrCd7Ccg"
+            target="_blank"
+            class="footer__link"
+            >YouTube Channel</a
+          >
+          <a
+            href="https://www.uoguelph.ca/engineering/"
+            target="_blank"
+            class="footer__link"
+            >College of Engineering</a
+          >
+          <a
+            href="https://www.uoguelph.ca/"
+            target="_blank"
+            class="footer__link"
+            >University of Guelph</a
+          >
+        </div>
+        <div class="footer__copy">
+          © 2025 Design Innovation and Intelligent Manufacturing Lab. University
+          of Guelph.
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const linkMap = {
+          home: "/",
+          projects: "/#projects",
+          contact: "/#contact",
+        };
+        document.querySelectorAll("[data-link]").forEach(function (el) {
+          const linkType = el.getAttribute("data-link");
+          if (linkMap[linkType]) {
+            el.href = MAIN_SITE_URL + linkMap[linkType];
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
